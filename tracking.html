@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Package - LogiShare</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url('tracking.jpg') center/cover no-repeat;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:600px;
+    max-width:90%;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:35px;
+    border-radius:15px;
+    color:white;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.search-box button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#f39c12;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.search-box button:hover{
+    background:#d68910;
+}
+
+.result{
+    display:none;
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:10px;
+}
+
+.result p{
+    margin:12px 0;
+    font-size:16px;
+}
+
+.status{
+    color:#00ff88;
+    font-weight:bold;
+}
+
+.timeline{
+    margin-top:20px;
+}
+
+.step{
+    padding:10px;
+    margin-bottom:10px;
+    background:rgba(255,255,255,0.1);
+    border-left:4px solid #00ff88;
+    border-radius:5px;
+}
+
+.home-btn{
+    display:block;
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    text-align:center;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.home-btn:hover{
+    background:#1a252f;
+}
+
+@media(max-width:768px){
+
+    .search-box{
+        flex-direction:column;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+    .result p{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📍 Package Tracking</h2>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="trackingId"
+            placeholder="Enter Registration ID">
+
+        <button onclick="trackPackage()">
+            Track
+        </button>
+    </div>
+
+    <div class="result" id="result">
+
+        <p>
+            <strong>Registration ID:</strong>
+            <span id="showId"></span>
+        </p>
+
+        <p>
+            <strong>Sender:</strong>
+            Hanish
+        </p>
+
+        <p>
+            <strong>Receiver:</strong>
+            Arun
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status" id="status">
+                Out For Delivery
+            </span>
+        </p>
+
+        <p>
+            <strong>Current Location:</strong>
+            <span id="location">
+                Coimbatore Hub
+            </span>
+        </p>
+
+        <div class="timeline">
+
+            <div class="step">
+                ✓ Booking Confirmed
+            </div>
+
+            <div class="step">
+                ✓ Package Picked Up
+            </div>
+
+            <div class="step">
+                ✓ Reached Logistics Hub
+            </div>
+
+            <div class="step">
+                🚚 Out For Delivery
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="index.html" class="home-btn">
+        ← Back to Home
+    </a>
+
+</div>
+
+<script>
+
+function trackPackage(){
+
+    const trackingId =
+        document.getElementById("trackingId").value.trim();
+
+    if(trackingId === ""){
+        alert("Please enter Registration ID");
+        return;
+    }
+
+    document.getElementById("showId").innerText =
+        trackingId;
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+window.onload = function(){
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const id = params.get("id");
+
+    if(id){
+
+        document.getElementById("trackingId").value = id;
+
+        document.getElementById("showId").innerText = id;
+
+        document.getElementById("result").style.display =
+            "block";
+    }
+};
+
+</script>
+
+</body>
+</html>

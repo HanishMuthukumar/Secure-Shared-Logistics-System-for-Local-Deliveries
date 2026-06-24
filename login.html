@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogiShare Booking</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url('loginpage.jpg') center/cover no-repeat;
+    padding:20px;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+}
+
+.booking-container{
+    position:relative;
+    z-index:2;
+    width:500px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:35px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    color:white;
+}
+
+.booking-container h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:30px;
+}
+
+.booking-container label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+.booking-container input,
+.booking-container textarea,
+.booking-container select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.booking-container textarea{
+    height:80px;
+    resize:none;
+}
+
+.booking-container input[readonly]{
+    background:#e9ecef;
+    color:#333;
+    font-weight:bold;
+}
+
+.booking-container button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#f39c12;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.booking-container button:hover{
+    background:#d68910;
+}
+
+.booking-container::-webkit-scrollbar{
+    width:6px;
+}
+
+.booking-container::-webkit-scrollbar-thumb{
+    background:#f39c12;
+    border-radius:10px;
+}
+
+@media(max-width:600px){
+
+    .booking-container{
+        width:100%;
+        padding:25px;
+    }
+
+    .booking-container h2{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="booking-container">
+
+    <h2>📦 Book Delivery</h2>
+
+    <form>
+
+        <label>Registration ID</label>
+        <input type="text" id="regId" readonly>
+
+        <label>Sender Name</label>
+        <input type="text"
+               id="senderName"
+               placeholder="Enter Sender Name"
+               required>
+
+        <label>Sender Mobile Number</label>
+        <input type="tel"
+               id="senderMobile"
+               placeholder="Enter Sender Mobile Number"
+               required>
+
+        <label>Pickup Address</label>
+        <textarea id="senderAddress"
+                  placeholder="Enter Pickup Address"
+                  required></textarea>
+
+        <label>Receiver Name</label>
+        <input type="text"
+               id="receiverName"
+               placeholder="Enter Receiver Name"
+               required>
+
+        <label>Receiver Mobile Number</label>
+        <input type="tel"
+               id="receiverMobile"
+               placeholder="Enter Receiver Mobile Number"
+               required>
+
+        <label>Delivery Address</label>
+        <textarea id="receiverAddress"
+                  placeholder="Enter Delivery Address"
+                  required></textarea>
+
+        <label>Package Type</label>
+        <select id="packageType" required>
+            <option value="">Select Package Type</option>
+            <option>Documents</option>
+            <option>Electronics</option>
+            <option>Food Items</option>
+            <option>Clothes</option>
+            <option>Medicines</option>
+            <option>Books</option>
+            <option>Other</option>
+        </select>
+
+        <label>Package Weight (kg)</label>
+        <input type="number"
+               id="weight"
+               min="1"
+               placeholder="Enter Package Weight"
+               required>
+
+        <label>Package Details</label>
+        <textarea id="packageDetails"
+                  placeholder="Describe the Package"
+                  required></textarea>
+
+        <button type="submit">Book Delivery</button>
+
+    </form>
+
+</div>
+
+<script src="booking.js"></script>
+
+</body>
+</html>
